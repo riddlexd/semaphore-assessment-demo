@@ -1,0 +1,19 @@
+---
+- name: AWS Secrets Manager Integration Test
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - vault.yml
+
+  tasks:
+    - name: Validate decrypted variable
+      ansible.builtin.assert:
+        that:
+          - lab_validation_marker == 'aws-vault-demo-ok'
+      no_log: true
+
+    - name: Confirm successful integration
+      ansible.builtin.debug:
+        msg: "SUCCESS: Ansible Vault decryption verified."
